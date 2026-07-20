@@ -32,6 +32,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+@app.get("/health")
+async def root_health():
+    return {"status": "ok", "app": "Protocole 7J API", "version": "2.0.0"}
+
 # ========================== MODELS ==========================
 
 class UserCreate(BaseModel):
